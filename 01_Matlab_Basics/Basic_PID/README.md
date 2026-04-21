@@ -32,10 +32,10 @@ u[k]      = Kp·e[k] + Ki·integral + Kd·türev
 
 ---
 
-### 1. ✅ Aktüatör Saturasyonu
+### 1. Aktüatör Saturasyonu
 Fırının maksimum gücü `u_max = 150` olarak sınırlandı. Ayrıca negatif güç engellendi (`u_min = 0`), çünkü pasif bir fırın aktif soğutma yapamaz.
 
-### 2. ✅ Anti-Windup (Conditional Integration)
+### 2. Anti-Windup (Conditional Integration)
 Saturasyon aktifken integral teriminin **anlamsız biriktirme yapmasını** engellemek için, sınırlara dayanan her adımda o turun integrali geri alınır:
 
 ```matlab
@@ -48,13 +48,13 @@ elseif u_ham < 0
 end
 ```
 
-### 3. ✅ Dinamik Setpoint Değişikliği
+### 3. Dinamik Setpoint Değişikliği
 t = 20 s'de referans 50°C'den 80°C'ye çıkarılır — PID'in farklı çalışma noktalarına adapte olma kabiliyeti test edilir.
 
-### 4. ✅ Disturbance (Bozucu Etki)
+### 4. Disturbance (Bozucu Etki)
 Simülasyon sırasında ani sıcaklık düşüşü ("fırın kapağı açıldı") enjekte edilir ve PID'in toparlama davranışı incelenir.
 
-### 5. ✅ Otomatik Performans Metrikleri
+### 5. Otomatik Performans Metrikleri
 Simülasyon sonunda konsola yazdırılır:
 - **Overshoot (%)**
 - **Settling Time** (±%2 bandı)
@@ -62,7 +62,7 @@ Simülasyon sonunda konsola yazdırılır:
 
 ---
 
-## 📊 Deney Sonuçları
+## Deney Sonuçları
 
 ### Deney 1: Yumuşak Tuning — `Kp=4, Ki=1, Kd=1`
 
@@ -108,7 +108,7 @@ Simülasyon sonunda konsola yazdırılır:
 ---
 
 
-## 🚀 Çalıştırma
+## Çalıştırma
 
 ```matlab
 >> pid_heater
